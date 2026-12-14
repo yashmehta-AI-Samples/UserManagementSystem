@@ -1,0 +1,77 @@
+# AUTO-11 - Fail the PR if mandatory template sections are missing.
+# Required status check name: pr-template-check
+# Location in repo: .github/workflows/pr-template-check.yml
+# Runs again when the PR description is edited.
+
+name: PR Template Validation
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  pr-template-check:
+    name: pr-template-check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate PR description
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const body = context.payload.pull_request.body || "";
+            const branch = context.payload.pull_request.head.ref;
+
+            const requiredSections = [
+              "Feature / Bug Definition",
+              "PR Type",
+              "List of Files Changed",
+              "Purpose of Changes",
+              "Implementation Details",
+              "Claude Skills Used",
+              "Claude Subagents Used",
+              "Hooks, Plugins and MCP Integrations Used",
+              "Database Changes",
+              "Testing Details",
+              "Impact Analysis",
+              "Screenshots / Evidence",
+              "Reviewer Checklist",
+              "Rollback Plan",
+              "Automated Code Quality Validation",
+              "Developer Confirmation"
+            ];
+
+            const errors = [];
+
+            for (const section of requiredSections) {
+              if (!body.toLowerCase().includes(section.toLowerCase())) {
+                errors.push(`Missing section: "${section}"`);
+              }
+            }
+
+            // Exactly one PR type must be ticked: CR, Bug or Suggestion
+            const ticked = (body.match(/- \[x\] *(CR|Bug|Suggestion)/gi) || []).length;
+            if (ticked !== 1) {
+              errors.push(`Tick exactly one PR Type (CR / Bug / Suggestion). Found: ${ticked}`);
+            }
+
+            // Requirement ID must be filled in
+            if (!/Requirement ID:\s*(CR|BUG|SUG)-\d+/i.test(body)) {
+              errors.push('Fill in "Requirement ID:" with CR-xxx, BUG-xxx or SUG-xxx');
+            }
+
+            // Branch naming convention (exam section 6.1)
+            if (!/^(feature\/CR|bugfix\/BUG|suggestion\/SUG|hotfix\/BUG)-\d+-[a-z0-9-]+$/.test(branch)) {
+              errors.push(`Branch "${branch}" does not follow the naming convention, e.g. feature/CR-201-user-management`);
+            }
+
+            if (errors.length > 0) {
+              core.setFailed("PR template validation failed:\n- " + errors.join("\n- "));
+            } else {
+              core.info("PR template validation passed.");
+            }
