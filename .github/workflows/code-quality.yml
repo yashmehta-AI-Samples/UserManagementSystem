@@ -26,25 +26,50 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Finds UserManagementSystem.slnx (.NET 10 default) or .sln.
+      - name: Find solution file
+        id: sln
+        run: |
+          SLN=$(ls *.slnx *.sln 2>/dev/null | head -n 1 || true)
+          if [ -z "$SLN" ]; then
+            echo "::notice::No .sln or .slnx file in the repository root yet - code quality checks skipped."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Using solution: $SLN"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "file=$SLN" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -d tests/UserManagement.Analyzers.Tests ]; then
+            echo "analyzerTests=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "analyzerTests=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup .NET 10
+        if: steps.sln.outputs.found == 'true'
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
 
       - name: Restore dependencies
-        run: dotnet restore UserManagementSystem.sln
+        if: steps.sln.outputs.found == 'true'
+        run: dotnet restore "${{ steps.sln.outputs.file }}"
 
       # Naming (IDE1006), formatting (IDE0055) and indentation from .editorconfig
       - name: Verify formatting and naming conventions
-        run: dotnet format UserManagementSystem.sln --verify-no-changes --no-restore --severity error
+        if: steps.sln.outputs.found == 'true'
+        run: dotnet format "${{ steps.sln.outputs.file }}" --verify-no-changes --no-restore --severity error
 
       # TreatWarningsAsErrors in Directory.Build.props makes StyleCop and
       # UMS001-UMS007 analyzer violations fail this step.
       - name: Build with analyzers (function length, documentation, creation date, parameters)
-        run: dotnet build UserManagementSystem.sln --no-restore -c Release -warnaserror
+        if: steps.sln.outputs.found == 'true'
+        run: dotnet build "${{ steps.sln.outputs.file }}" --no-restore -c Release -warnaserror
 
       # Proves the custom analyzers pass valid code and fail invalid code.
+      # Runs once the analyzer test project exists (Day 3).
       - name: Run analyzer tests
+        if: steps.sln.outputs.found == 'true' && steps.sln.outputs.analyzerTests == 'true'
         run: dotnet test tests/UserManagement.Analyzers.Tests --no-build -c Release
 
       # Blocks PRs that change quality policy files without the code owner noticing.

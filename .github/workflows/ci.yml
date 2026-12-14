@@ -27,26 +27,45 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # Finds UserManagementSystem.slnx (.NET 10 default) or .sln.
+      # Before the solution exists (Day 1), the build steps are skipped.
+      - name: Find solution file
+        id: sln
+        run: |
+          SLN=$(ls *.slnx *.sln 2>/dev/null | head -n 1 || true)
+          if [ -z "$SLN" ]; then
+            echo "::notice::No .sln or .slnx file in the repository root yet - build and test skipped."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Using solution: $SLN"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+            echo "file=$SLN" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Setup .NET 10
+        if: steps.sln.outputs.found == 'true'
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
 
       - name: Restore dependencies
-        run: dotnet restore UserManagementSystem.sln
+        if: steps.sln.outputs.found == 'true'
+        run: dotnet restore "${{ steps.sln.outputs.file }}"
 
       - name: Build
-        run: dotnet build UserManagementSystem.sln --no-restore -c Release
+        if: steps.sln.outputs.found == 'true'
+        run: dotnet build "${{ steps.sln.outputs.file }}" --no-restore -c Release
 
       - name: Run unit and integration tests
+        if: steps.sln.outputs.found == 'true'
         run: >
-          dotnet test UserManagementSystem.sln
+          dotnet test "${{ steps.sln.outputs.file }}"
           --no-build -c Release
           --logger "trx;LogFileName=test-results.trx"
           --collect:"XPlat Code Coverage"
 
       - name: Upload test results
-        if: always()
+        if: always() && steps.sln.outputs.found == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: test-results
