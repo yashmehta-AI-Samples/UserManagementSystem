@@ -1,0 +1,95 @@
+# =====================================================================
+# GIT-08 - CODEOWNERS for UserManagementSystem
+# Location in repo: .github/CODEOWNERS
+#
+# BEFORE COMMITTING: replace the three placeholders with real GitHub usernames
+#   dev1-username  -> Developer 1 (10 yrs, Technical Architect / Repository Owner)
+#   dev2-username  -> Developer 2 (8 yrs, Senior Software Engineer)
+#   dev3-username  -> Developer 3 (5 yrs, Software Engineer)
+#
+# Rules:
+# - The LAST matching line wins, so general rules are at the top and
+#   specific rules are at the bottom.
+# - Every owner must have Write access to the repository.
+# - Enforced only when the master ruleset has "Require review from Code Owners".
+# - Every path has AT LEAST TWO owners. GitHub never lets an author approve
+#   their own PR, so a single-owner path would block that owner's own PRs.
+#   Approval from ANY ONE listed owner satisfies the rule.
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# 1. Default owner for everything not matched below
+# ---------------------------------------------------------------------
+*                                               @dev1-username @dev2-username
+
+# ---------------------------------------------------------------------
+# 2. Architecture layers (Developer 1 owns the shared foundation)
+# ---------------------------------------------------------------------
+/src/UserManagement.Domain/                     @dev1-username @dev2-username
+/src/UserManagement.Application/                @dev1-username @dev2-username
+/src/UserManagement.Infrastructure/             @dev1-username @dev2-username
+/src/UserManagement.Web/                        @dev1-username @dev2-username
+
+# Shared contracts (user, role, permission, audit interfaces and DTOs)
+/src/UserManagement.Application/Interfaces/     @dev1-username @dev2-username
+/src/UserManagement.Application/Contracts/      @dev1-username @dev2-username
+
+# ---------------------------------------------------------------------
+# 3. Feature ownership
+# ---------------------------------------------------------------------
+# CR-101 Role and Permission Management - Developer 1
+**/Roles/                                       @dev1-username @dev2-username
+**/Permissions/                                 @dev1-username @dev2-username
+**/Authorization/                               @dev1-username @dev2-username
+
+# CR-201 User Management - Developer 2
+**/Users/                                       @dev2-username @dev1-username
+**/Validators/                                  @dev2-username @dev1-username
+
+# CR-301 Dashboard and Audit Log - Developer 3
+**/Dashboard/                                   @dev3-username @dev2-username
+**/AuditLogs/                                   @dev3-username @dev2-username
+
+# UI layout and AdminLTE shared views - Developer 3 with Developer 1
+/src/UserManagement.Web/Views/Shared/           @dev3-username @dev1-username
+/src/UserManagement.Web/wwwroot/                @dev3-username @dev2-username
+
+# ---------------------------------------------------------------------
+# 4. Database - migrations need Developer 2 and Developer 1
+# ---------------------------------------------------------------------
+**/Migrations/                                  @dev2-username @dev1-username
+**/Persistence/                                 @dev2-username @dev1-username
+
+# ---------------------------------------------------------------------
+# 5. Tests
+# ---------------------------------------------------------------------
+/tests/                                         @dev3-username @dev2-username
+/tests/UserManagement.Analyzers.Tests/          @dev1-username @dev3-username
+
+# ---------------------------------------------------------------------
+# 6. Governance and policy files - Developer 1 (Developer 2 as backup so
+#    Developer 1's own changes can be approved). Developer 3 can never
+#    approve these. (AUTO-15: prevents disabling analyzers or weakening gates)
+# ---------------------------------------------------------------------
+/.github/                                       @dev1-username @dev2-username
+/.github/CODEOWNERS                             @dev1-username @dev2-username
+/.github/workflows/                             @dev1-username @dev2-username
+/.github/pull_request_template.md               @dev1-username @dev2-username
+/.claude/                                       @dev1-username @dev2-username
+/tools/                                         @dev1-username @dev2-username
+/.editorconfig                                  @dev1-username @dev2-username
+/Directory.Build.props                          @dev1-username @dev2-username
+/Directory.Packages.props                       @dev1-username @dev2-username
+/stylecop.json                                  @dev1-username @dev2-username
+/global.json                                    @dev1-username @dev2-username
+/.gitignore                                     @dev1-username @dev2-username
+/.mcp.json                                      @dev1-username @dev2-username
+/CLAUDE.md                                      @dev1-username @dev2-username
+/instruction.md                                 @dev1-username @dev2-username
+
+# ---------------------------------------------------------------------
+# 7. Documentation
+# ---------------------------------------------------------------------
+/docs/                                          @dev1-username @dev2-username
+/docs/database-design.md                        @dev2-username @dev1-username
+/README.md                                      @dev1-username @dev2-username @dev3-username

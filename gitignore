@@ -1,0 +1,203 @@
+# =====================================================================
+# GIT-07 - .gitignore for UserManagementSystem (ASP.NET Core 10 MVC)
+# Excludes secrets, build output, IDE files and generated artifacts.
+# Location in repo: root (/.gitignore)
+# =====================================================================
+
+# ---------------------------------------------------------------------
+# 1. SECRETS AND LOCAL CONFIGURATION  (exam: never commit credentials)
+# ---------------------------------------------------------------------
+# Local / environment-specific settings that may hold connection strings
+appsettings.*.local.json
+appsettings.Local.json
+appsettings.Production.json
+appsettings.Staging.json
+# Keep the safe, committed ones:
+!appsettings.json
+!appsettings.Development.json
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+secrets.json
+*.secrets.json
+**/secrets/
+*.pfx
+*.p12
+*.pem
+*.key
+*.snk
+*.publishsettings
+*.azurePubxml
+*.pubxml
+*.pubxml.user
+PublishProfiles/
+
+# Claude Code personal settings (team settings in .claude/settings.json ARE committed)
+.claude/settings.local.json
+.claude/logs/
+CLAUDE.local.md
+
+# MCP config with personal tokens (project .mcp.json is committed, uses env vars only)
+.mcp.local.json
+
+# ---------------------------------------------------------------------
+# 2. BUILD OUTPUT
+# ---------------------------------------------------------------------
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+publish/
+out/
+
+# NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+.nuget/
+
+# ---------------------------------------------------------------------
+# 3. TESTS AND CODE COVERAGE
+# ---------------------------------------------------------------------
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+coverage/
+CoverageReport/
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# Playwright
+playwright-report/
+test-results/
+.playwright/
+
+# ---------------------------------------------------------------------
+# 4. IDE AND EDITOR FILES
+# ---------------------------------------------------------------------
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.rsuser
+*_i.c
+*_p.c
+*.ilk
+*.meta
+*.obj
+*.pch
+*.pdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*.vspscc
+*.vssscc
+*.pidb
+*.svclog
+*.scc
+ipch/
+*.aps
+*.ncb
+*.opendb
+*.opensdf
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+# VS Code (keep shared team settings)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# ---------------------------------------------------------------------
+# 5. DATABASE FILES (local only; schema lives in EF Core migrations)
+# ---------------------------------------------------------------------
+*.mdf
+*.ldf
+*.ndf
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+*.bak
+*.dacpac
+
+# ---------------------------------------------------------------------
+# 6. FRONT-END / ADMINLTE
+# ---------------------------------------------------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm/
+# If AdminLTE is restored via npm/LibMan at build time, uncomment:
+# src/UserManagement.Web/wwwroot/lib/
+
+# ---------------------------------------------------------------------
+# 7. OPERATING SYSTEM FILES
+# ---------------------------------------------------------------------
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# ---------------------------------------------------------------------
+# 8. MISCELLANEOUS
+# ---------------------------------------------------------------------
+*.log
+*.orig
+*.rej
+*.swp
+*~
+.sonarqube/
+.sonarlint/
