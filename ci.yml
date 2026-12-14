@@ -1,0 +1,53 @@
+# GIT-06 / ARCH-11 - Build and test every PR to master.
+# Required status check name: build-and-test
+# Location in repo: .github/workflows/ci.yml
+
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, synchronize, reopened, ready_for_review]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore dependencies
+        run: dotnet restore UserManagementSystem.sln
+
+      - name: Build
+        run: dotnet build UserManagementSystem.sln --no-restore -c Release
+
+      - name: Run unit and integration tests
+        run: >
+          dotnet test UserManagementSystem.sln
+          --no-build -c Release
+          --logger "trx;LogFileName=test-results.trx"
+          --collect:"XPlat Code Coverage"
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: "**/TestResults/**"
