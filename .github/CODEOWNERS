@@ -2,10 +2,10 @@
 # GIT-08 - CODEOWNERS for UserManagementSystem
 # Location in repo: .github/CODEOWNERS
 #
-# BEFORE COMMITTING: replace the three placeholders with real GitHub usernames
-#   dev1-username  -> Developer 1 (10 yrs, Technical Architect / Repository Owner)
-#   dev2-username  -> Developer 2 (8 yrs, Senior Software Engineer)
-#   dev3-username  -> Developer 3 (5 yrs, Software Engineer)
+# Team (GitHub usernames):
+#   @yashmehta2-clarion -> Developer 1 (10 yrs, Technical Architect / Repository Owner)
+#   @mehtayash89        -> Developer 2 (8 yrs, Senior Software Engineer)
+#   @devalmehta         -> Developer 3 (5 yrs, Software Engineer)
 #
 # Rules:
 # - The LAST matching line wins, so general rules are at the top and
@@ -20,76 +20,76 @@
 # ---------------------------------------------------------------------
 # 1. Default owner for everything not matched below
 # ---------------------------------------------------------------------
-*                                               @dev1-username @dev2-username
+*                                               @yashmehta2-clarion @mehtayash89
 
 # ---------------------------------------------------------------------
 # 2. Architecture layers (Developer 1 owns the shared foundation)
 # ---------------------------------------------------------------------
-/src/UserManagement.Domain/                     @dev1-username @dev2-username
-/src/UserManagement.Application/                @dev1-username @dev2-username
-/src/UserManagement.Infrastructure/             @dev1-username @dev2-username
-/src/UserManagement.Web/                        @dev1-username @dev2-username
+/src/UserManagement.Domain/                     @yashmehta2-clarion @mehtayash89
+/src/UserManagement.Application/                @yashmehta2-clarion @mehtayash89
+/src/UserManagement.Infrastructure/             @yashmehta2-clarion @mehtayash89
+/src/UserManagement.Web/                        @yashmehta2-clarion @mehtayash89
 
 # Shared contracts (user, role, permission, audit interfaces and DTOs)
-/src/UserManagement.Application/Interfaces/     @dev1-username @dev2-username
-/src/UserManagement.Application/Contracts/      @dev1-username @dev2-username
+/src/UserManagement.Application/Interfaces/     @yashmehta2-clarion @mehtayash89
+/src/UserManagement.Application/Contracts/      @yashmehta2-clarion @mehtayash89
 
 # ---------------------------------------------------------------------
 # 3. Feature ownership
 # ---------------------------------------------------------------------
 # CR-101 Role and Permission Management - Developer 1
-**/Roles/                                       @dev1-username @dev2-username
-**/Permissions/                                 @dev1-username @dev2-username
-**/Authorization/                               @dev1-username @dev2-username
+**/Roles/                                       @yashmehta2-clarion @mehtayash89
+**/Permissions/                                 @yashmehta2-clarion @mehtayash89
+**/Authorization/                               @yashmehta2-clarion @mehtayash89
 
 # CR-201 User Management - Developer 2
-**/Users/                                       @dev2-username @dev1-username
-**/Validators/                                  @dev2-username @dev1-username
+**/Users/                                       @mehtayash89 @yashmehta2-clarion
+**/Validators/                                  @mehtayash89 @yashmehta2-clarion
 
 # CR-301 Dashboard and Audit Log - Developer 3
-**/Dashboard/                                   @dev3-username @dev2-username
-**/AuditLogs/                                   @dev3-username @dev2-username
+**/Dashboard/                                   @devalmehta @mehtayash89
+**/AuditLogs/                                   @devalmehta @mehtayash89
 
 # UI layout and AdminLTE shared views - Developer 3 with Developer 1
-/src/UserManagement.Web/Views/Shared/           @dev3-username @dev1-username
-/src/UserManagement.Web/wwwroot/                @dev3-username @dev2-username
+/src/UserManagement.Web/Views/Shared/           @devalmehta @yashmehta2-clarion
+/src/UserManagement.Web/wwwroot/                @devalmehta @mehtayash89
 
 # ---------------------------------------------------------------------
 # 4. Database - migrations need Developer 2 and Developer 1
 # ---------------------------------------------------------------------
-**/Migrations/                                  @dev2-username @dev1-username
-**/Persistence/                                 @dev2-username @dev1-username
+**/Migrations/                                  @mehtayash89 @yashmehta2-clarion
+**/Persistence/                                 @mehtayash89 @yashmehta2-clarion
 
 # ---------------------------------------------------------------------
 # 5. Tests
 # ---------------------------------------------------------------------
-/tests/                                         @dev3-username @dev2-username
-/tests/UserManagement.Analyzers.Tests/          @dev1-username @dev3-username
+/tests/                                         @devalmehta @mehtayash89
+/tests/UserManagement.Analyzers.Tests/          @yashmehta2-clarion @devalmehta
 
 # ---------------------------------------------------------------------
 # 6. Governance and policy files - Developer 1 (Developer 2 as backup so
 #    Developer 1's own changes can be approved). Developer 3 can never
 #    approve these. (AUTO-15: prevents disabling analyzers or weakening gates)
 # ---------------------------------------------------------------------
-/.github/                                       @dev1-username @dev2-username
-/.github/CODEOWNERS                             @dev1-username @dev2-username
-/.github/workflows/                             @dev1-username @dev2-username
-/.github/pull_request_template.md               @dev1-username @dev2-username
-/.claude/                                       @dev1-username @dev2-username
-/tools/                                         @dev1-username @dev2-username
-/.editorconfig                                  @dev1-username @dev2-username
-/Directory.Build.props                          @dev1-username @dev2-username
-/Directory.Packages.props                       @dev1-username @dev2-username
-/stylecop.json                                  @dev1-username @dev2-username
-/global.json                                    @dev1-username @dev2-username
-/.gitignore                                     @dev1-username @dev2-username
-/.mcp.json                                      @dev1-username @dev2-username
-/CLAUDE.md                                      @dev1-username @dev2-username
-/instruction.md                                 @dev1-username @dev2-username
+/.github/                                       @yashmehta2-clarion @mehtayash89
+/.github/CODEOWNERS                             @yashmehta2-clarion @mehtayash89
+/.github/workflows/                             @yashmehta2-clarion @mehtayash89
+/.github/pull_request_template.md               @yashmehta2-clarion @mehtayash89
+/.claude/                                       @yashmehta2-clarion @mehtayash89
+/tools/                                         @yashmehta2-clarion @mehtayash89
+/.editorconfig                                  @yashmehta2-clarion @mehtayash89
+/Directory.Build.props                          @yashmehta2-clarion @mehtayash89
+/Directory.Packages.props                       @yashmehta2-clarion @mehtayash89
+/stylecop.json                                  @yashmehta2-clarion @mehtayash89
+/global.json                                    @yashmehta2-clarion @mehtayash89
+/.gitignore                                     @yashmehta2-clarion @mehtayash89
+/.mcp.json                                      @yashmehta2-clarion @mehtayash89
+/CLAUDE.md                                      @yashmehta2-clarion @mehtayash89
+/instruction.md                                 @yashmehta2-clarion @mehtayash89
 
 # ---------------------------------------------------------------------
 # 7. Documentation
 # ---------------------------------------------------------------------
-/docs/                                          @dev1-username @dev2-username
-/docs/database-design.md                        @dev2-username @dev1-username
-/README.md                                      @dev1-username @dev2-username @dev3-username
+/docs/                                          @yashmehta2-clarion @mehtayash89
+/docs/database-design.md                        @mehtayash89 @yashmehta2-clarion
+/README.md                                      @yashmehta2-clarion @mehtayash89 @devalmehta
