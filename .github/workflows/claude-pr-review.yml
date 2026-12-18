@@ -1,5 +1,7 @@
 # Exam section 8 - Automatic Claude review of every PR to master
 # (no @claude mention needed). Re-runs on every new commit.
+# Reviews against CLAUDE.md, instruction.md, docs/architecture.md and
+# docs/database-design.md, always read from master.
 # Required status check name: claude-review
 # Location in repo: .github/workflows/claude-pr-review.yml
 #
@@ -46,11 +48,24 @@ jobs:
 
             You are the automated reviewer for the UserManagementSystem repository.
 
-            1. Read the approved standards from the master branch, not from this PR:
-               git show origin/master:instruction.md
+            1. Read the approved standards from the master branch, not from this PR,
+               so a PR cannot weaken the rules used to review it:
                git show origin/master:CLAUDE.md
+               git show origin/master:instruction.md
+               git show origin/master:docs/architecture.md
+               git show origin/master:docs/database-design.md
             2. Review ONLY the changes in this PR (gh pr diff).
-            3. Check against coding standards CS-001 to CS-025, especially:
+            3. Architecture check against docs/architecture.md:
+               - layer and dependency direction (Section 2) and "Where code goes" (Section 3)
+               - every ADR in Section 4; report a broken ADR as High with the ADR number
+               - controllers must not use ApplicationDbContext, UserManager or SignInManager
+               - a new design decision without a new ADR is a Medium finding
+            4. Database check against docs/database-design.md when the PR touches entities,
+               configurations or Persistence/Migrations:
+               - migration follows ADR-008 (one per branch, descriptive name, merged ones unchanged)
+               - new tables or indexes are added to docs/database-design.md
+               - a new row exists in "Migration history"
+            5. Check against coding standards CS-001 to CS-025, especially:
                - single responsibility and 30 executable lines per function
                - XML <summary> purpose comment and <remarks>Created: yyyy-MM-dd</remarks>
                - PascalCase methods/classes, camelCase locals/parameters, Async suffix
@@ -59,9 +74,10 @@ jobs:
                - layered architecture: Web -> Application -> Domain; Infrastructure implements interfaces
                - SOLID, security (authorization, SQL injection, XSS, CSRF), unnecessary DB calls
                - no changes outside the feature scope; creation dates of existing methods not modified
-            4. For every finding, post an inline comment with:
-               rule ID, file, line, severity (Critical/High/Medium/Low), problem, recommended fix.
-            5. Finish with ONE summary comment titled "Claude Automated Code Review" listing
+            6. For every finding, post an inline comment with:
+               rule ID (CS-xxx or ADR-xxx), file, line, severity (Critical/High/Medium/Low),
+               problem, recommended fix.
+            7. Finish with ONE summary comment titled "Claude Automated Code Review" listing
                counts per severity and a final recommendation: Approve or Request changes.
 
             Rules:
@@ -70,5 +86,5 @@ jobs:
             - Do not invent findings, test results or line numbers.
             - Do not modify files, push commits or merge.
           claude_args: |
-            --max-turns 15
+            --max-turns 20
             --allowedTools "mcp__github_inline_comment__create_inline_comment,Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(gh pr view:*),Bash(git show:*),Bash(git diff:*),Bash(git log:*)"
