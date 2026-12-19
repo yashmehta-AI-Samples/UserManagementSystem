@@ -37,6 +37,7 @@ PublishProfiles/
 # Claude Code personal settings (team settings in .claude/settings.json ARE committed)
 .claude/settings.local.json
 .claude/logs/
+.claude/state/
 CLAUDE.local.md
 
 # MCP config with personal tokens (project .mcp.json is committed, uses env vars only)
